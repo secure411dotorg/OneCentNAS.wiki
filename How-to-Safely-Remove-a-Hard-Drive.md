@@ -10,7 +10,7 @@ DO NOT PULL THE DRIVE OUT UNTIL THE PROMPT RETURNS FROM THIS:
 ```dd count=900000 if=/dev/sde of=/dev/null```
 
 Unmount the software RAID1 device:
-```umount /dev/md0```
+```sync&&umount /dev/md0```
 
 Stop the array:
 ```mdadm --stop /dev/md0```
