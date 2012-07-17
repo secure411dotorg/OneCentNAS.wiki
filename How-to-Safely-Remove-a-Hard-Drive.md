@@ -4,6 +4,7 @@ Determine exactly what drive and array to unmount.
 ```cat /prod/mdstat```
 
 Now cause the drive activity light to flash and stick a bit of label by its power switch once you identify it:
+
 ```dd if=/dev/sde of=/dev/null```
 
 Unmount the software RAID1 device:
