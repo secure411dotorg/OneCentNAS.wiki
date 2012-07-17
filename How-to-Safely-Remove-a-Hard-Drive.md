@@ -1,5 +1,4 @@
-The following example is for RAID array md0 and assumes you are the root user.
-***
+*The following example is for RAID array md0 and assumes you are the root user.*
 
 Determine exactly what drive and array to unmount. 
 ```cat /prod/mdstat```
