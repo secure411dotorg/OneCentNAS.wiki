@@ -5,7 +5,9 @@ Determine exactly what drive and array to unmount.
 
 Now cause the drive activity light to flash and stick a bit of label by its power switch once you identify it:
 
-```dd if=/dev/sde of=/dev/null```
+DO NOT PULL THE DRIVE OUT UNTIL THE PROMPT RETURNS FROM THIS:
+
+```dd count=900000 if=/dev/sde of=/dev/null```
 
 Unmount the software RAID1 device:
 ```umount /dev/md0```
