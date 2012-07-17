@@ -10,10 +10,13 @@ DO NOT PULL THE DRIVE OUT UNTIL THE PROMPT RETURNS FROM THIS:
 ```dd count=900000 if=/dev/sde of=/dev/null```
 
 Unmount the software RAID1 device:
-```sync&&umount /dev/md0```
+```umount /dev/md0```
 
 Stop the array:
 ```mdadm --stop /dev/md0```
+
+Spin the drive down:
+```hdparm -Y /dev/sdX```
 
 The light in front of the drive is a power switch for that drive.
 
