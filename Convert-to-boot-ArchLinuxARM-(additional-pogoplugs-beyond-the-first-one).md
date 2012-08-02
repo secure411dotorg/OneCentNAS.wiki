@@ -101,6 +101,10 @@ At this point you should reboot, like this:
 
 Within a few minutes your pogoplug should be back online but this time as ArchLinuxARM. The login user/pass default would be root/root and port 22. 
 
+Depending on how your router / DHCP server works, the IP address may have changed. I am on Verizon FIOS with an ActionTEC router which has under the Advanced section the ability to set a static IP keyed to the MAC address of the device. You can find the MAC address on the bottom of the pogoplug or on the end of the box it came in. The MAC address won't change regardless if you boot from the original pogoplug OS or the ArchLinuxARM USB stick.
+
+You can ping the IP you think it should come back up on such as ping 192.168.1.13 and watch until it comes up, then ctrl-C to stop the ping and try to ssh to it. Or you can look in the DHCP assignments of your router, or you can obtain a network discovery tool. I use nmap but you may prefer something GUI that is easy to install on your desktop operating system. Be sure you are only scanning your own local private network because you may get in serious trouble scanning other people's networks in an offensive way, even by accident.
+
 Remember if you reconfigured ssh to a different port and changed the root password, this would be whatever you had set in the USB stick that you duplicated to create this additional pogoplug.
 
 Your new prompt should say root@alarm instead of being a hash symbol alone. If you see a prompt just with the hash symbol, and you logged in with the password you set for SSH on the MyPogoPlug website - then you did not manage to boot into ArchLinuxARM from the USB stick. You must use the USB slot on TOP of the pogoplug, not one on the rear, for the bootable USB stick.
