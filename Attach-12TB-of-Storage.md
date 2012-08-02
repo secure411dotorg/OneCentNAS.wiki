@@ -32,3 +32,38 @@ Within a matter of seconds you should be able to see the new partions using
 cat /proc/partitions
 ```
 
+Assuming yours looks like mine:
+
+```
+major minor  #blocks  name
+
+  31        0       2048 mtdblock0
+  31        1       3072 mtdblock1
+  31        2       3072 mtdblock2
+  31        3       8192 mtdblock3
+  31        4     114688 mtdblock4
+  31        5         64 mtdblock5
+   8        0    3913728 sda
+   8        1    3913587 sda1
+   8       16 2930266584 sdb
+   8       32 2930266584 sdc
+   8       48 2930266584 sdd
+   8       64 2930266584 sde
+```
+
+Assemble the first (md0) RAID1 Linux software array:
+
+```
+[root@alarm ~]# mdadm --create --verbose /dev/md0 --level=1 --raid-devices=2 /dev/sdb /dev/sdc
+mdadm: Note: this array has metadata at the start and
+    may not be suitable as a boot device.  If you plan to
+    store '/boot' on this device please ensure that
+    your boot-loader understands md/v1.x metadata, or use
+    --metadata=0.90
+mdadm: size set to 2930135360K
+Continue creating array? y
+mdadm: Defaulting to version 1.2 metadata
+mdadm: array /dev/md0 started.
+[root@alarm ~]# 
+```
+
