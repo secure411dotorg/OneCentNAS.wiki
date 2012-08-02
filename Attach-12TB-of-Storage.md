@@ -18,7 +18,7 @@ USB 3.0 cables are special and the connectors are blue, at least on the StarTech
 
 With no drives in the slots, make sure the power button is off for each of the drive slots. There is a power button for each drive separately, surrounded by a blue LED circle when the power button is on, and a red LED circle that flashes with hard drive activity.
 
-Do not do this standing on carpet or other static producing surface.
+**Do not do this standing on carpet or other static producing surface.**
 
 Using anti-static and anti-banging precautions, carefully unpack and insert your drives into the 4 slots. You should be able to gently press down on the top of the drive to seat them. There may be nearly no feeling of the drive going further down. They basically seat by gravity but may need a slight push. Label the top of each drive for the slot number and StarTech box number it is in.
 
