@@ -37,6 +37,10 @@ It took about 26 minutes to make an exact copy of my first ArchLinuxARM pogoplug
 
 ***
 
+Remove the USB stick from the BACK (not the TOP) of the pogoplug, and insert it into the TOP of the new, additional pogoplug you want to convert to ArchLinuxARM.
+
+***
+
 Carry out step (11) from [this page](http://archlinuxarm.org/platforms/armv5/pogoplug-series-4), as follows:
 
 ```
