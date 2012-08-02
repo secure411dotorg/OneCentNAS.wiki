@@ -1,4 +1,4 @@
-Carry out step (11) from this page, as follows:
+Carry out step (11) from [this page](http://archlinuxarm.org/platforms/armv5/pogoplug-series-4), as follows:
 
 ```
 Download the U-Boot installer and run it:
