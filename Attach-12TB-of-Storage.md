@@ -149,11 +149,14 @@ vi /etc/fstab
 Add a lines such as:
 
 ```
-/dev/md0	/mnt/raid0	ext3	noatime	0	0
-/dev/md1	/mnt/raid1	ext3	noatime	0	0
+/dev/md0	/mnt/raid1-a	ext3	noatime	0	0
+/dev/md1	/mnt/raid1-b	ext3	noatime	0	0
 ```
 
-But sometimes the array doesn't get assembled in time for /etc/fstab to mount it. So you should also have a /home/raid.CLUE file containing the mdadm assemble and mount commands to manually mount.
+*The option noatime avoids using resources to store the last accessed time for each file*
+
+
+Sometimes the array doesn't get assembled in time for /etc/fstab to mount it. So you should also have a /home/raid.CLUE file containing the mdadm assemble and mount commands to manually mount.
 
 ***
 
