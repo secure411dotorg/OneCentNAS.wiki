@@ -146,10 +146,11 @@ While you can include the mount settings in /etc/fstab:
 vi /etc/fstab
 ```
 
-Add a line such as:
+Add a lines such as:
 
 ```
-
+/dev/md0	/mnt/raid0	ext3	noatime	0	0
+/dev/md1	/mnt/raid1	ext3	noatime	0	0
 ```
 
 But sometimes the array doesn't get assembled in time for /etc/fstab to mount it. So you should also have a /home/raid.CLUE file containing the mdadm assemble and mount commands to manually mount.
