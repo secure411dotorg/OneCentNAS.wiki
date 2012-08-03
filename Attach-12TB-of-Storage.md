@@ -126,8 +126,36 @@ Writing superblocks and filesystem accounting information: done
 real	39m40.486s
 user	1m4.880s
 sys	4m35.250s
+```
+
+Create the directory you want to use as the mount point:
 
 ```
+mkdir /mnt/raid1-a
+```
+
+Mount the array:
+
+```
+mount -t ext3 /dev/md0 /mnt/raid1-a
+```
+
+While you can include the mount settings in /etc/fstab:
+
+```
+vi /etc/fstab
+```
+
+Add a line such as:
+
+```
+
+```
+
+But sometimes the array doesn't get assembled in time for /etc/fstab to mount it. So you should also have a /home/raid.CLUE file containing the mdadm assemble and mount commands to manually mount.
+
+***
+
 
 Repeat the process of array creation, partitioning, and formatting for the 2nd array, /dev/md1:
 
