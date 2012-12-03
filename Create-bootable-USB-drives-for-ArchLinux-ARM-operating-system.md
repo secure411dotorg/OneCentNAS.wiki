@@ -1,4 +1,3 @@
-
 ***
 How to change the ssh port on the pogoplug under ARCHLinux ARM:
 ---
@@ -10,3 +9,7 @@ vi /etc/ssh/sshd_config
 ```
 
 Uncomment the #port 22 line and change the port number to what you want
+
+```
+/etc/rc.d/sshd restart
+```
