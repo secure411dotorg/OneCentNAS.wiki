@@ -1,3 +1,16 @@
+From cat /etc/mdadm.conf:
+
+```
+# When used in --follow (aka --monitor) mode, mdadm needs a
+# mail address and/or a program.  To start mdadm's monitor mode, add
+# "mdadm" to your DAEMONS array in /etc/rc.conf
+#
+# If the lines are not found, mdadm will exit quietly
+#MAILADDR root@mydomain.tld
+#PROGRAM /usr/sbin/handle-mdadm-events
+```
+
+
 pacman -S hddtemp
 
 http://www.cyberciti.biz/tips/howto-monitor-hard-drive-temperature.html
