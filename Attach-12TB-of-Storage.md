@@ -95,7 +95,11 @@ Information: You may need to update /etc/fstab.
 
 
 ***
-Now format the new partition ext3:
+#####Format the new partition ext3
+
+Decide if you want the default number of inodes or if you will be storing a huge number of tiny files, see the 2nd example:
+
+######Default number of inodes - use if you are storing large files or unsure
 
 ```
 time mkfs.ext3 /dev/md0
@@ -128,6 +132,30 @@ user	1m4.880s
 sys	4m35.250s
 ```
 
+###### If you will be storing tiny files and need more inodes:
+```
+time mkfs.ext3 -i 2048 /dev/md0;time mkfs.ext3 -i 2048 /dev/md1
+mke2fs 1.42 (29-Nov-2011)
+Filesystem label=
+OS type: Linux
+Block size=4096 (log=2)
+Fragment size=4096 (log=2)
+Stride=0 blocks, Stripe width=0 blocks
+1465090048 inodes, 732533840 blocks
+36626692 blocks (5.00%) reserved for the super user
+First data block=0
+Maximum filesystem blocks=2881486848
+44711 block groups
+16384 blocks per group, 16384 fragments per group
+32768 inodes per group
+Superblock backups stored on blocks:
+        16384, 49152, 81920, 114688, 147456, 409600, 442368, 802816, 1327104,
+        2048000, 3981312, 5619712, 10240000, 11943936, 35831808, 39337984,
+        51200000, 107495424, 256000000, 275365888, 322486272
+
+ ... still formatting ...
+
+```
 Create the directory you want to use as the mount point:
 
 ```
