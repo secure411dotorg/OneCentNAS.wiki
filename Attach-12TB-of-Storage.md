@@ -101,8 +101,10 @@ Decide if you want the default number of inodes or if you will be storing a huge
 
 ######Default number of inodes - use if you are storing large files or unsure
 
+dash m 1 is recommended because 1% of a 3TB partition is plenty to reserve for the root user in case the disk fills. You could probably go with 0 since this is not a boot drive. The default 5% is just plain wasteful.
+
 ```
-time mkfs.ext3 /dev/md0
+time mkfs.ext3 -m 1 /dev/md0
 mke2fs 1.42.4 (12-June-2012)
 Filesystem label=
 OS type: Linux
@@ -134,7 +136,7 @@ sys	4m35.250s
 
 ###### If you will be storing tiny files and need more inodes:
 ```
-time mkfs.ext3 -i 2048 /dev/md0;time mkfs.ext3 -i 2048 /dev/md1
+time mkfs.ext3 -i 4096 -m 1 /dev/md0;time mkfs.ext3 -i 4096 -m 1 /dev/md1
 mke2fs 1.42 (29-Nov-2011)
 Filesystem label=
 OS type: Linux
