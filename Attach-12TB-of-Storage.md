@@ -1,8 +1,8 @@
-I attached four 3TB SATA drives to achieve 12TB of storage, cut in half to be redundant (RAID1) realizing 6TB redundant.
+I attached four 4TB SATA drives to achieve 16TB of storage, cut in half to be redundant (RAID1) realizing 8TB redundant. (Using WD Red NAS drives)
 
 ***
 
-Type at your pogoplug command line:
+Type at your command line:
 
 ```
 cat /proc/partitions
@@ -24,7 +24,7 @@ Using anti-static and anti-banging precautions, carefully unpack and insert your
 
 Waiting about 10 seconds between each button press, turn each of the power buttons for each drive on. 
 
-Now plug the free end of the USB 3.0 cable into the BACK of the pogoplug.
+Now plug the free end of the USB 3.0 cable into your host machine (if pogoplug, use the BACK USB port).
 
 Within a matter of seconds you should be able to see the new partions using
 
@@ -67,7 +67,7 @@ mdadm: array /dev/md0 started.
 [root@alarm ~]# 
 ```
 
-Next we need to use parted to partion. DO NOT TRY TO USE fdisk on a 3TB partition.
+Next we need to use parted to partion. DO NOT TRY TO USE fdisk on a 4TB partition.
 
 ```
 [root@alarm ~]# parted /dev/md0
@@ -76,16 +76,16 @@ Using /dev/md0
 Welcome to GNU Parted! Type 'help' to view a list of commands.
                                                                        (parted) mklabel gpt
                                                                        (parted) unit TB
-                                                                       (parted) mkpart primary 0 3
+                                                                       (parted) mkpart primary 0 4
                                                                        (parted) print
 Model: Linux Software RAID Array (md)
-Disk /dev/md0: 3.00TB
+Disk /dev/md0: 4.00TB
 Sector size (logical/physical): 512B/512B
 Partition Table: gpt
 Disk Flags: 
 
 Number  Start   End     Size    File system  Name  Flags
- 1      0.00TB  3.00TB  3.00TB
+ 1      0.00TB  4.00TB  4.00TB
 
 (parted) quit
 Information: You may need to update /etc/fstab.
@@ -97,11 +97,13 @@ Information: You may need to update /etc/fstab.
 ***
 #####Format the new partition ext3
 
+###NOTE: Some of the pasted example code was from counts with older 3TB drives
+
 Decide if you want the default number of inodes or if you will be storing a huge number of tiny files, see the 2nd example:
 
 ######Default number of inodes - use if you are storing large files or unsure
 
-dash m 1 is recommended because 1% of a 3TB partition is plenty to reserve for the root user in case the disk fills. You could probably go with 0 since this is not a boot drive. The default 5% is just plain wasteful.
+dash m 1 is recommended because 1% of a 4TB partition is plenty to reserve for the root user in case the disk fills. You could probably go with 0 since this is not a boot drive. The default 5% is just plain wasteful.
 
 ```
 time mkfs.ext3 -m 1 /dev/md0
