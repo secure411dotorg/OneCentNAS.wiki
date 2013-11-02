@@ -1,3 +1,7 @@
+I have no satisfactory answer yet of how to initially create an array with UUIDs or specifically how to structure the mdadm.conf to always assemble certain arrays such as /dev/md0 with specific UUIDs. I have definitely seen such mdadm.confs though.
+
+http://unix.stackexchange.com/questions/52321/using-uuids-with-mdadm
+
 Read on this page:
 
 http://linuxshellaccount.blogspot.com/2008/08/how-to-manage-your-disk-by-uuid-on.html
