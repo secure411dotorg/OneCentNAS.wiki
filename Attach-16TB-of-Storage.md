@@ -1,5 +1,7 @@
 I attached four 4TB SATA drives to achieve 16TB of storage, cut in half to be redundant (RAID1) realizing 8TB redundant. (Using WD Red NAS drives)
 
+[UUID](UUID)
+
 ***
 
 Type at your command line:
