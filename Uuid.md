@@ -1,3 +1,11 @@
+http://askubuntu.com/questions/63980/how-do-i-rename-an-mdadm-raid-array
+
+http://neil.brown.name/blog/20120615073245
+
+https://raid.wiki.kernel.org/index.php/Recovering_a_failed_software_RAID
+
+***
+
 I have no satisfactory answer yet of how to initially create an array with UUIDs or specifically how to structure the mdadm.conf to always assemble certain arrays such as /dev/md0 with specific UUIDs. I have definitely seen such mdadm.confs though.
 
 http://unix.stackexchange.com/questions/52321/using-uuids-with-mdadm
