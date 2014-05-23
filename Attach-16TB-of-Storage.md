@@ -204,3 +204,6 @@ parted /dev/md1
 
 
 ```
+http://manpages.ubuntu.com/manpages/hardy/man8/dumpe2fs.8.html
+
+http://www.ducea.com/2009/03/08/mdadm-cheat-sheet/
